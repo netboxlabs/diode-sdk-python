@@ -65,6 +65,7 @@ def custom_link_extended() -> CustomLink:
         group_name="Example Group Name",
         button_class="black",
         new_window=True,
+        restricted=True,
     )
 
 
@@ -84,6 +85,7 @@ def custom_link_explicit() -> CustomLink:
         group_name="Example Group Name",
         button_class="black",
         new_window=True,
+        restricted=True,
         owner=Owner(
             name="Example Name",
             group=OwnerGroup(name="Example Name", metadata={"source": "example"}),

@@ -12,6 +12,7 @@ from netboxlabs.diode.sdk.ingester import (
     Entity,
     Owner,
     OwnerGroup,
+    Tag,
     VLANTranslationPolicy,
 )
 
@@ -79,6 +80,7 @@ def vlan_translation_policy_explicit() -> VLANTranslationPolicy:
             group=OwnerGroup(name="Example Name", metadata={"source": "example"}),
             metadata={"source": "example"},
         ),
+        tags=[Tag(name="production")],
     )
 
 

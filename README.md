@@ -557,6 +557,7 @@ These attributes are added alongside standard OTLP resource attributes (`service
 * L2VPN Termination
 * Location
 * MAC Address
+* MAC Block
 * Manufacturer
 * Module
 * Module Bay
