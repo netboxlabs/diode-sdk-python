@@ -1,7 +1,7 @@
 # Diode Python SDK - Entity Examples
 
-Source: NetBox v4.7.0
-Generated: 2026-09-02 20:52:39Z
+Source: NetBox v4.8.0-pre
+Generated: 2026-12-14 14:23:53Z
 
 ## Prerequisites
 
@@ -132,6 +132,7 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 - [CoolingOutflow](examples/cooling_outflow.py)
 - [CoolingSource](examples/cooling_source.py)
 - [DeviceConfig](examples/device_config.py)
+- [MACBlock](examples/mac_block.py)
 - [ModuleBayType](examples/module_bay_type.py)
 - [RackGroup](examples/rack_group.py)
 - [ScriptModule](examples/script_module.py)

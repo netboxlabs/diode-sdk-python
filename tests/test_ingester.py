@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # Copyright 2024 NetBox Labs Inc
 """NetBox Labs - Tests."""
+import pytest
 from google.protobuf import timestamp_pb2
 
 # ruff: noqa: I001
@@ -1289,3 +1290,14 @@ def test_convert_to_protobuf_owner_group():
     result = convert_to_protobuf("Test Group", OwnerGroupPb)
     assert isinstance(result, OwnerGroupPb)
     assert result.name == "Test Group"
+
+
+@pytest.mark.parametrize(("value", "present"), [(None, False), (False, True), (True, True)])
+def test_device_replicate_components_presence(value, present):
+    """An explicit False stays on the wire; an unset option is absent."""
+    device = Device(name="Device1", replicate_components=value)
+    assert device.HasField("replicate_components") is present
+    decoded = DevicePb.FromString(device.SerializeToString())
+    assert decoded.HasField("replicate_components") is present
+    if present:
+        assert decoded.replicate_components is value

@@ -10,6 +10,7 @@ This module demonstrates three patterns for ingesting VLANTranslationRule entiti
 from netboxlabs.diode.sdk import DiodeClient
 from netboxlabs.diode.sdk.ingester import (
     Entity,
+    Tag,
     VLANTranslationPolicy,
     VLANTranslationRule,
 )
@@ -79,6 +80,7 @@ def vlan_translation_rule_explicit() -> VLANTranslationRule:
             "collected_at": "2024-01-15T10:30:00Z",
         },
         description="Example description",
+        tags=[Tag(name="production")],
     )
 
 
