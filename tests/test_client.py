@@ -184,7 +184,7 @@ def test_get_sentry_dsn_returns_none_when_no_input_or_env_var():
 
 
 def test_setup_sentry_initializes_with_correct_parameters(mock_diode_authentication):
-    """Check that DiodeClient._setup_sentry() initializes with the correct parameters."""
+    """Check that DiodeClient._setup_sentry() initializes sentry-sdk 2 with the correct parameters."""
     client = DiodeClient(
         target="grpc://localhost:8081",
         app_name="my-producer",
@@ -192,13 +192,39 @@ def test_setup_sentry_initializes_with_correct_parameters(mock_diode_authenticat
         client_id="abcde",
         client_secret="123456",
     )
-    with mock.patch("sentry_sdk.init") as mock_init:
+    with (
+        mock.patch("sentry_sdk.VERSION", "2.8.0"),
+        mock.patch("sentry_sdk.init") as mock_init,
+    ):
         client._setup_sentry("https://user@password.mock.dsn/123456", 0.5, 0.5)
         mock_init.assert_called_once_with(
             dsn="https://user@password.mock.dsn/123456",
             release=client.version,
             traces_sample_rate=0.5,
             profiles_sample_rate=0.5,
+        )
+
+
+def test_setup_sentry_profiles_traces_on_sentry_sdk_3(mock_diode_authentication):
+    """Check that the profiles sample rate reaches sentry-sdk 3, which dropped profiles_sample_rate."""
+    client = DiodeClient(
+        target="grpc://localhost:8081",
+        app_name="my-producer",
+        app_version="0.0.1",
+        client_id="abcde",
+        client_secret="123456",
+    )
+    with (
+        mock.patch("sentry_sdk.VERSION", "3.1.0"),
+        mock.patch("sentry_sdk.init") as mock_init,
+    ):
+        client._setup_sentry("https://user@password.mock.dsn/123456", 0.5, 0.5)
+        mock_init.assert_called_once_with(
+            dsn="https://user@password.mock.dsn/123456",
+            release=client.version,
+            traces_sample_rate=0.5,
+            profile_session_sample_rate=0.5,
+            profile_lifecycle="trace",
         )
 
 
