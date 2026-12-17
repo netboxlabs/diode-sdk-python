@@ -127,7 +127,6 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 ### Other
 
 - [CableBundle](examples/cable_bundle.py)
-- [ConfigContext](examples/config_context.py)
 - [CoolingFeed](examples/cooling_feed.py)
 - [CoolingIntake](examples/cooling_intake.py)
 - [CoolingOutflow](examples/cooling_outflow.py)
@@ -137,6 +136,10 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 - [RackGroup](examples/rack_group.py)
 - [ScriptModule](examples/script_module.py)
 - [VirtualMachineType](examples/virtual_machine_type.py)
+
+### Provisioning
+
+- [ConfigContext](examples/config_context.py)
 
 ### Tenancy
 
