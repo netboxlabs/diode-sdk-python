@@ -48,7 +48,7 @@ def config_context_minimal() -> ConfigContext:
     """Create a ConfigContext with only required fields using flat strings."""
     return ConfigContext(
         name="Example Name",
-        data="Example Data",
+        data='{"ntp_servers": ["10.0.0.1"]}',
         metadata={"source": "example"},
     )
 
@@ -57,7 +57,7 @@ def config_context_extended() -> ConfigContext:
     """Create a ConfigContext with common optional fields."""
     return ConfigContext(
         name="Example Name",
-        data="Example Data",
+        data='{"ntp_servers": ["10.0.0.1"]}',
         metadata={"source": "example", "custom_key": "custom_value"},
         description="Example description",
         weight=1,
@@ -69,7 +69,7 @@ def config_context_explicit() -> ConfigContext:
     """Create a ConfigContext with fully nested objects and all common fields."""
     return ConfigContext(
         name="Example Name",
-        data="Example Data",
+        data='{"ntp_servers": ["10.0.0.1"]}',
         metadata={
             "source": "example",
             "custom_key": "custom_value",
