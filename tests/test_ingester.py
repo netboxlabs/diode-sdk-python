@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # Copyright 2024 NetBox Labs Inc
 """NetBox Labs - Tests."""
+import pytest
 from google.protobuf import timestamp_pb2
 
 # ruff: noqa: I001
@@ -8,20 +9,26 @@ from netboxlabs.diode.sdk.diode.v1.ingester_pb2 import (
     Cluster as ClusterPb,
     ClusterGroup as ClusterGroupPb,
     ClusterType as ClusterTypePb,
+    ConfigContext as ConfigContextPb,
     Device as DevicePb,
     DeviceRole as DeviceRolePb,
     DeviceType as DeviceTypePb,
     Entity as EntityPb,
     IPAddress as IPAddressPb,
     Interface as InterfacePb,
+    Location as LocationPb,
     Manufacturer as ManufacturerPb,
     Owner as OwnerPb,
     OwnerGroup as OwnerGroupPb,
     Platform as PlatformPb,
     Prefix as PrefixPb,
+    Region as RegionPb,
     Role as RolePb,
     Site as SitePb,
+    SiteGroup as SiteGroupPb,
     Tag as TagPb,
+    Tenant as TenantPb,
+    TenantGroup as TenantGroupPb,
     VirtualDisk as VirtualDiskPb,
     VMInterface as VMInterfacePb,
     VirtualMachine as VirtualMachinePb,
@@ -30,6 +37,7 @@ from netboxlabs.diode.sdk.ingester import (
     Cluster,
     ClusterGroup,
     ClusterType,
+    ConfigContext,
     Device,
     DeviceRole,
     DeviceType,
@@ -1289,3 +1297,104 @@ def test_convert_to_protobuf_owner_group():
     result = convert_to_protobuf("Test Group", OwnerGroupPb)
     assert isinstance(result, OwnerGroupPb)
     assert result.name == "Test Group"
+
+
+def test_config_context_instantiation_with_all_fields():
+    """Check ConfigContext instantiation converts string assignments to references."""
+    config_context = ConfigContext(
+        name="mist-site-vars",
+        weight=1000,
+        description="Site variables from Mist",
+        is_active=True,
+        sites=["Site1", "Site2"],
+        roles=["switch"],
+        platforms=["junos"],
+        owner="Network Team",
+        tags=["mist"],
+        data='{"ntp_servers": ["10.0.0.1"]}',
+        metadata={"source": "mist"},
+    )
+    assert isinstance(config_context, ConfigContextPb)
+    assert config_context.name == "mist-site-vars"
+    assert config_context.weight == 1000
+    assert config_context.description == "Site variables from Mist"
+    assert config_context.is_active is True
+    assert config_context.data == '{"ntp_servers": ["10.0.0.1"]}'
+    assert [type(site) for site in config_context.sites] == [SitePb, SitePb]
+    assert [site.name for site in config_context.sites] == ["Site1", "Site2"]
+    assert [type(role) for role in config_context.roles] == [DeviceRolePb]
+    assert [role.name for role in config_context.roles] == ["switch"]
+    assert [type(platform) for platform in config_context.platforms] == [PlatformPb]
+    assert [platform.name for platform in config_context.platforms] == ["junos"]
+    assert [type(tag) for tag in config_context.tags] == [TagPb]
+    assert [tag.name for tag in config_context.tags] == ["mist"]
+    assert isinstance(config_context.owner, OwnerPb)
+    assert config_context.owner.name == "Network Team"
+    assert config_context.metadata["source"] == "mist"
+
+
+@pytest.mark.parametrize(
+    ("field", "pb_class", "primary_key"),
+    [
+        ("regions", RegionPb, "name"),
+        ("site_groups", SiteGroupPb, "name"),
+        ("sites", SitePb, "name"),
+        ("locations", LocationPb, "name"),
+        ("device_types", DeviceTypePb, "model"),
+        ("roles", DeviceRolePb, "name"),
+        ("platforms", PlatformPb, "name"),
+        ("cluster_types", ClusterTypePb, "name"),
+        ("cluster_groups", ClusterGroupPb, "name"),
+        ("clusters", ClusterPb, "name"),
+        ("tenant_groups", TenantGroupPb, "name"),
+        ("tenants", TenantPb, "name"),
+        ("tags", TagPb, "name"),
+    ],
+)
+def test_config_context_converts_string_assignments_to_references(field, pb_class, primary_key):
+    """Check every ConfigContext assignment list turns strings into references."""
+    config_context = ConfigContext(name="x", data="{}", **{field: ["a", "b"]})
+    refs = getattr(config_context, field)
+    assert [type(ref) for ref in refs] == [pb_class, pb_class]
+    assert [getattr(ref, primary_key) for ref in refs] == ["a", "b"]
+
+
+def test_config_context_instantiation_with_explicit_nested_object_types():
+    """Check ConfigContext instantiation keeps explicit nested objects."""
+    config_context = ConfigContext(
+        name="mist-site-vars",
+        data='{"a": 1}',
+        sites=[Site(name="Site1", slug="site1")],
+        roles=[DeviceRole(name="switch", slug="switch")],
+        tags=[Tag(name="mist", slug="mist")],
+    )
+    assert isinstance(config_context, ConfigContextPb)
+    assert config_context.sites[0].name == "Site1"
+    assert config_context.sites[0].slug == "site1"
+    assert config_context.roles[0].name == "switch"
+    assert config_context.roles[0].slug == "switch"
+    assert config_context.tags[0].name == "mist"
+    assert config_context.tags[0].slug == "mist"
+
+
+def test_entity_instantiation_with_config_context():
+    """Check Entity instantiation with config_context sets the oneof."""
+    entity = Entity(
+        config_context=ConfigContext(name="x", data='{"a": 1}', sites=["s1"], roles=["switch"], tags=["t"]),
+    )
+    assert isinstance(entity, EntityPb)
+    assert entity.WhichOneof("entity") == "config_context"
+    assert isinstance(entity.config_context, ConfigContextPb)
+    assert entity.config_context.name == "x"
+    assert entity.config_context.data == '{"a": 1}'
+    assert entity.config_context.sites[0].name == "s1"
+    assert entity.config_context.roles[0].name == "switch"
+    assert entity.config_context.tags[0].name == "t"
+
+
+def test_entity_instantiation_with_config_context_as_string():
+    """Check Entity instantiation with config_context given as a name string."""
+    entity = Entity(config_context="mist-site-vars")
+    assert entity.WhichOneof("entity") == "config_context"
+    assert isinstance(entity.config_context, ConfigContextPb)
+    assert entity.config_context.name == "mist-site-vars"
