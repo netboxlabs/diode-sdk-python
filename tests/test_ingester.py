@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # Copyright 2024 NetBox Labs Inc
 """NetBox Labs - Tests."""
+import pytest
 from google.protobuf import timestamp_pb2
 
 # ruff: noqa: I001
@@ -15,14 +16,19 @@ from netboxlabs.diode.sdk.diode.v1.ingester_pb2 import (
     Entity as EntityPb,
     IPAddress as IPAddressPb,
     Interface as InterfacePb,
+    Location as LocationPb,
     Manufacturer as ManufacturerPb,
     Owner as OwnerPb,
     OwnerGroup as OwnerGroupPb,
     Platform as PlatformPb,
     Prefix as PrefixPb,
+    Region as RegionPb,
     Role as RolePb,
     Site as SitePb,
+    SiteGroup as SiteGroupPb,
     Tag as TagPb,
+    Tenant as TenantPb,
+    TenantGroup as TenantGroupPb,
     VirtualDisk as VirtualDiskPb,
     VMInterface as VMInterfacePb,
     VirtualMachine as VirtualMachinePb,
@@ -1325,6 +1331,32 @@ def test_config_context_instantiation_with_all_fields():
     assert isinstance(config_context.owner, OwnerPb)
     assert config_context.owner.name == "Network Team"
     assert config_context.metadata["source"] == "mist"
+
+
+@pytest.mark.parametrize(
+    ("field", "pb_class", "primary_key"),
+    [
+        ("regions", RegionPb, "name"),
+        ("site_groups", SiteGroupPb, "name"),
+        ("sites", SitePb, "name"),
+        ("locations", LocationPb, "name"),
+        ("device_types", DeviceTypePb, "model"),
+        ("roles", DeviceRolePb, "name"),
+        ("platforms", PlatformPb, "name"),
+        ("cluster_types", ClusterTypePb, "name"),
+        ("cluster_groups", ClusterGroupPb, "name"),
+        ("clusters", ClusterPb, "name"),
+        ("tenant_groups", TenantGroupPb, "name"),
+        ("tenants", TenantPb, "name"),
+        ("tags", TagPb, "name"),
+    ],
+)
+def test_config_context_converts_string_assignments_to_references(field, pb_class, primary_key):
+    """Check every ConfigContext assignment list turns strings into references."""
+    config_context = ConfigContext(name="x", data="{}", **{field: ["a", "b"]})
+    refs = getattr(config_context, field)
+    assert [type(ref) for ref in refs] == [pb_class, pb_class]
+    assert [getattr(ref, primary_key) for ref in refs] == ["a", "b"]
 
 
 def test_config_context_instantiation_with_explicit_nested_object_types():
