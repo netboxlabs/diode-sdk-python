@@ -97,6 +97,7 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 
 ### Extras
 
+- [ConfigContext](examples/config_context.py)
 - [CustomField](examples/custom_field.py)
 - [CustomFieldChoiceSet](examples/custom_field_choice_set.py)
 - [CustomLink](examples/custom_link.py)
@@ -136,10 +137,6 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 - [RackGroup](examples/rack_group.py)
 - [ScriptModule](examples/script_module.py)
 - [VirtualMachineType](examples/virtual_machine_type.py)
-
-### Provisioning
-
-- [ConfigContext](examples/config_context.py)
 
 ### Tenancy
 
