@@ -2,8 +2,8 @@
 
 #
 # Generated code. DO NOT EDIT.
-# Source: NetBox v4.7.0
-# Timestamp: 2026-09-02 20:52:38Z
+# Source: NetBox v4.8.0-pre
+# Timestamp: 2026-12-14 14:23:51Z
 #
 # ruff: noqa: C901
 
@@ -106,6 +106,7 @@ PRIMARY_VALUE_MAP = {
     "CoolingOutflow": "name",
     "CoolingSource": "name",
     "ModuleBayType": "name",
+    "MACBlock": "prefix",
 }
 
 
@@ -300,6 +301,7 @@ class Entity:
         cooling_outflow: str | CoolingOutflow | pb.CoolingOutflow | None = None,
         cooling_source: str | CoolingSource | pb.CoolingSource | None = None,
         module_bay_type: str | ModuleBayType | pb.ModuleBayType | None = None,
+        mac_block: str | MACBlock | pb.MACBlock | None = None,
     ) -> pb.Entity:
         """Create a new Entity."""
         asn = convert_to_protobuf(asn, pb.ASN)
@@ -440,6 +442,7 @@ class Entity:
         cooling_outflow = convert_to_protobuf(cooling_outflow, pb.CoolingOutflow)
         cooling_source = convert_to_protobuf(cooling_source, pb.CoolingSource)
         module_bay_type = convert_to_protobuf(module_bay_type, pb.ModuleBayType)
+        mac_block = convert_to_protobuf(mac_block, pb.MACBlock)
         if timestamp is None:
             ts = _timestamp_pb2.Timestamp()
             ts.GetCurrentTime()
@@ -552,6 +555,7 @@ class Entity:
             cooling_outflow=cooling_outflow,
             cooling_source=cooling_source,
             module_bay_type=module_bay_type,
+            mac_block=mac_block,
         )
         return result
 
@@ -1429,6 +1433,7 @@ class ContactAssignment:
         object_cooling_outflow: str | CoolingOutflow | pb.CoolingOutflow | None = None,
         object_cooling_source: str | CoolingSource | pb.CoolingSource | None = None,
         object_module_bay_type: str | ModuleBayType | pb.ModuleBayType | None = None,
+        object_mac_block: str | MACBlock | pb.MACBlock | None = None,
         contact: str | Contact | pb.Contact | None = None,
         role: str | ContactRole | pb.ContactRole | None = None,
         priority: str | None = None,
@@ -1616,6 +1621,7 @@ class ContactAssignment:
         object_module_bay_type = convert_to_protobuf(
             object_module_bay_type, pb.ModuleBayType
         )
+        object_mac_block = convert_to_protobuf(object_mac_block, pb.MACBlock)
         contact = convert_to_protobuf(contact, pb.Contact)
         role = convert_to_protobuf(role, pb.ContactRole)
         tags = convert_to_protobuf_list(tags, pb.Tag)
@@ -1727,6 +1733,7 @@ class ContactAssignment:
             object_cooling_outflow=object_cooling_outflow,
             object_cooling_source=object_cooling_source,
             object_module_bay_type=object_module_bay_type,
+            object_mac_block=object_mac_block,
             contact=contact,
             role=role,
             priority=priority,
@@ -1938,6 +1945,7 @@ class CustomFieldObjectReference:
         cooling_outflow: str | CoolingOutflow | pb.CoolingOutflow | None = None,
         cooling_source: str | CoolingSource | pb.CoolingSource | None = None,
         module_bay_type: str | ModuleBayType | pb.ModuleBayType | None = None,
+        mac_block: str | MACBlock | pb.MACBlock | None = None,
     ) -> pb.CustomFieldObjectReference:
         """Create a new CustomFieldObjectReference."""
         asn = convert_to_protobuf(asn, pb.ASN)
@@ -2077,6 +2085,7 @@ class CustomFieldObjectReference:
         cooling_outflow = convert_to_protobuf(cooling_outflow, pb.CoolingOutflow)
         cooling_source = convert_to_protobuf(cooling_source, pb.CoolingSource)
         module_bay_type = convert_to_protobuf(module_bay_type, pb.ModuleBayType)
+        mac_block = convert_to_protobuf(mac_block, pb.MACBlock)
         result = pb.CustomFieldObjectReference(
             asn=asn,
             asn_range=asn_range,
@@ -2183,6 +2192,7 @@ class CustomFieldObjectReference:
             cooling_outflow=cooling_outflow,
             cooling_source=cooling_source,
             module_bay_type=module_bay_type,
+            mac_block=mac_block,
         )
         return result
 
@@ -2269,6 +2279,7 @@ class Device:
         owner: str | Owner | pb.Owner | None = None,
         config: DeviceConfig | pb.DeviceConfig | None = None,
         cooling_method: str | None = None,
+        replicate_components: bool | None = None,
         # shortcuts
         manufacturer: str | Manufacturer | pb.Manufacturer = None,
     ) -> pb.Device:
@@ -2332,6 +2343,7 @@ class Device:
             owner=owner,
             config=config,
             cooling_method=cooling_method,
+            replicate_components=replicate_components,
         )
         return result
 
@@ -2668,6 +2680,7 @@ class FHRPGroupAssignment:
         ) = None,
         interface_cooling_source: str | CoolingSource | pb.CoolingSource | None = None,
         interface_module_bay_type: str | ModuleBayType | pb.ModuleBayType | None = None,
+        interface_mac_block: str | MACBlock | pb.MACBlock | None = None,
         priority: int | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> pb.FHRPGroupAssignment:
@@ -2900,6 +2913,7 @@ class FHRPGroupAssignment:
         interface_module_bay_type = convert_to_protobuf(
             interface_module_bay_type, pb.ModuleBayType
         )
+        interface_mac_block = convert_to_protobuf(interface_mac_block, pb.MACBlock)
         metadata = convert_dict_to_struct(metadata)
         result = pb.FHRPGroupAssignment(
             group=group,
@@ -3008,6 +3022,7 @@ class FHRPGroupAssignment:
             interface_cooling_outflow=interface_cooling_outflow,
             interface_cooling_source=interface_cooling_source,
             interface_module_bay_type=interface_module_bay_type,
+            interface_mac_block=interface_mac_block,
             priority=priority,
             metadata=metadata,
         )
@@ -3209,6 +3224,7 @@ class GenericObject:
         object_cooling_outflow: str | CoolingOutflow | pb.CoolingOutflow | None = None,
         object_cooling_source: str | CoolingSource | pb.CoolingSource | None = None,
         object_module_bay_type: str | ModuleBayType | pb.ModuleBayType | None = None,
+        object_mac_block: str | MACBlock | pb.MACBlock | None = None,
     ) -> pb.GenericObject:
         """Create a new GenericObject."""
         object_asn = convert_to_protobuf(object_asn, pb.ASN)
@@ -3390,6 +3406,7 @@ class GenericObject:
         object_module_bay_type = convert_to_protobuf(
             object_module_bay_type, pb.ModuleBayType
         )
+        object_mac_block = convert_to_protobuf(object_mac_block, pb.MACBlock)
         result = pb.GenericObject(
             object_asn=object_asn,
             object_asn_range=object_asn_range,
@@ -3496,6 +3513,7 @@ class GenericObject:
             object_cooling_outflow=object_cooling_outflow,
             object_cooling_source=object_cooling_source,
             object_module_bay_type=object_module_bay_type,
+            object_mac_block=object_mac_block,
         )
         return result
 
@@ -3888,6 +3906,8 @@ class Interface:
         channels: int | None = None,
         channel_id: int | None = None,
         mac_address: str | None = None,
+        lag_mode: str | None = None,
+        lag_hash_policy: str | None = None,
         # shortcuts
         manufacturer: str | Manufacturer | pb.Manufacturer = None,
         device_type: str | DeviceType | pb.DeviceType = None,
@@ -3981,6 +4001,8 @@ class Interface:
             channels=channels,
             channel_id=channel_id,
             mac_address=mac_address,
+            lag_mode=lag_mode,
+            lag_hash_policy=lag_hash_policy,
         )
         return result
 
@@ -4340,6 +4362,7 @@ class L2VPNTermination:
         assigned_object_module_bay_type: (
             str | ModuleBayType | pb.ModuleBayType | None
         ) = None,
+        assigned_object_mac_block: str | MACBlock | pb.MACBlock | None = None,
         tags: list[str | Tag | pb.Tag] | None = None,
         custom_fields: dict[str, CustomFieldValue | pb.CustomFieldValue] | None = None,
         metadata: dict[str, Any] | None = None,
@@ -4625,6 +4648,9 @@ class L2VPNTermination:
         assigned_object_module_bay_type = convert_to_protobuf(
             assigned_object_module_bay_type, pb.ModuleBayType
         )
+        assigned_object_mac_block = convert_to_protobuf(
+            assigned_object_mac_block, pb.MACBlock
+        )
         tags = convert_to_protobuf_list(tags, pb.Tag)
         custom_fields = convert_to_protobuf_dict(custom_fields, pb.CustomFieldValue)
         metadata = convert_dict_to_struct(metadata)
@@ -4735,6 +4761,7 @@ class L2VPNTermination:
             assigned_object_cooling_outflow=assigned_object_cooling_outflow,
             assigned_object_cooling_source=assigned_object_cooling_source,
             assigned_object_module_bay_type=assigned_object_module_bay_type,
+            assigned_object_mac_block=assigned_object_mac_block,
             tags=tags,
             custom_fields=custom_fields,
             metadata=metadata,
@@ -6302,6 +6329,7 @@ class TunnelTermination:
         termination_module_bay_type: (
             str | ModuleBayType | pb.ModuleBayType | None
         ) = None,
+        termination_mac_block: str | MACBlock | pb.MACBlock | None = None,
         outside_ip: str | IPAddress | pb.IPAddress | None = None,
         tags: list[str | Tag | pb.Tag] | None = None,
         custom_fields: dict[str, CustomFieldValue | pb.CustomFieldValue] | None = None,
@@ -6560,6 +6588,7 @@ class TunnelTermination:
         termination_module_bay_type = convert_to_protobuf(
             termination_module_bay_type, pb.ModuleBayType
         )
+        termination_mac_block = convert_to_protobuf(termination_mac_block, pb.MACBlock)
         outside_ip = convert_to_protobuf(outside_ip, pb.IPAddress)
         tags = convert_to_protobuf_list(tags, pb.Tag)
         custom_fields = convert_to_protobuf_dict(custom_fields, pb.CustomFieldValue)
@@ -6672,6 +6701,7 @@ class TunnelTermination:
             termination_cooling_outflow=termination_cooling_outflow,
             termination_cooling_source=termination_cooling_source,
             termination_module_bay_type=termination_module_bay_type,
+            termination_mac_block=termination_mac_block,
             outside_ip=outside_ip,
             tags=tags,
             custom_fields=custom_fields,
@@ -6802,16 +6832,19 @@ class VLANTranslationPolicy:
         metadata: dict[str, Any] | None = None,
         owner: str | Owner | pb.Owner | None = None,
         comments: str | None = None,
+        tags: list[str | Tag | pb.Tag] | None = None,
     ) -> pb.VLANTranslationPolicy:
         """Create a new VLANTranslationPolicy."""
         metadata = convert_dict_to_struct(metadata)
         owner = convert_to_protobuf(owner, pb.Owner)
+        tags = convert_to_protobuf_list(tags, pb.Tag)
         result = pb.VLANTranslationPolicy(
             name=name,
             description=description,
             metadata=metadata,
             owner=owner,
             comments=comments,
+            tags=tags,
         )
         return result
 
@@ -6826,16 +6859,19 @@ class VLANTranslationRule:
         remote_vid: int | None = None,
         description: str | None = None,
         metadata: dict[str, Any] | None = None,
+        tags: list[str | Tag | pb.Tag] | None = None,
     ) -> pb.VLANTranslationRule:
         """Create a new VLANTranslationRule."""
         policy = convert_to_protobuf(policy, pb.VLANTranslationPolicy)
         metadata = convert_dict_to_struct(metadata)
+        tags = convert_to_protobuf_list(tags, pb.Tag)
         result = pb.VLANTranslationRule(
             policy=policy,
             local_vid=local_vid,
             remote_vid=remote_vid,
             description=description,
             metadata=metadata,
+            tags=tags,
         )
         return result
 
@@ -7681,6 +7717,7 @@ class JournalEntry:
         assigned_object_module_bay_type: (
             str | ModuleBayType | pb.ModuleBayType | None
         ) = None,
+        assigned_object_mac_block: str | MACBlock | pb.MACBlock | None = None,
         kind: str | None = None,
         comments: str | None = None,
         tags: list[str | Tag | pb.Tag] | None = None,
@@ -7968,6 +8005,9 @@ class JournalEntry:
         assigned_object_module_bay_type = convert_to_protobuf(
             assigned_object_module_bay_type, pb.ModuleBayType
         )
+        assigned_object_mac_block = convert_to_protobuf(
+            assigned_object_mac_block, pb.MACBlock
+        )
         tags = convert_to_protobuf_list(tags, pb.Tag)
         custom_fields = convert_to_protobuf_dict(custom_fields, pb.CustomFieldValue)
         metadata = convert_dict_to_struct(metadata)
@@ -8078,6 +8118,7 @@ class JournalEntry:
             assigned_object_cooling_outflow=assigned_object_cooling_outflow,
             assigned_object_cooling_source=assigned_object_cooling_source,
             assigned_object_module_bay_type=assigned_object_module_bay_type,
+            assigned_object_mac_block=assigned_object_mac_block,
             kind=kind,
             comments=comments,
             tags=tags,
@@ -8136,6 +8177,7 @@ class CustomLink:
         object_types: list[str] | None = None,
         metadata: dict[str, Any] | None = None,
         owner: str | Owner | pb.Owner | None = None,
+        restricted: bool | None = None,
     ) -> pb.CustomLink:
         """Create a new CustomLink."""
         metadata = convert_dict_to_struct(metadata)
@@ -8152,6 +8194,7 @@ class CustomLink:
             object_types=object_types,
             metadata=metadata,
             owner=owner,
+            restricted=restricted,
         )
         return result
 
@@ -8568,6 +8611,42 @@ class ModuleBayType:
             slug=slug,
             manufacturer=manufacturer,
             color=color,
+            description=description,
+            owner=owner,
+            comments=comments,
+            tags=tags,
+            custom_fields=custom_fields,
+            metadata=metadata,
+        )
+        return result
+
+
+class MACBlock:
+    """wrapper for netboxlabs.diode.sdk.diode.v1.ingester_pb2.MACBlock."""
+
+    def __new__(
+        cls,
+        prefix: str | None = None,
+        prefix_length: int | None = None,
+        name: str | None = None,
+        enforce_unique: bool | None = None,
+        description: str | None = None,
+        owner: str | Owner | pb.Owner | None = None,
+        comments: str | None = None,
+        tags: list[str | Tag | pb.Tag] | None = None,
+        custom_fields: dict[str, CustomFieldValue | pb.CustomFieldValue] | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> pb.MACBlock:
+        """Create a new MACBlock."""
+        owner = convert_to_protobuf(owner, pb.Owner)
+        tags = convert_to_protobuf_list(tags, pb.Tag)
+        custom_fields = convert_to_protobuf_dict(custom_fields, pb.CustomFieldValue)
+        metadata = convert_dict_to_struct(metadata)
+        result = pb.MACBlock(
+            prefix=prefix,
+            prefix_length=prefix_length,
+            name=name,
+            enforce_unique=enforce_unique,
             description=description,
             owner=owner,
             comments=comments,

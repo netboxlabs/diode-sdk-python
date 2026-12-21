@@ -93,6 +93,7 @@ def device_extended() -> Device:
         vc_priority=1,
         comments="Example comments",
         cooling_method="air",
+        replicate_components=True,
     )
 
 
@@ -138,6 +139,7 @@ def device_explicit() -> Device:
         vc_position=1,
         vc_priority=1,
         cooling_method="air",
+        replicate_components=True,
         tenant=Tenant(
             name="Example Name", slug="example-slug", metadata={"source": "example"}
         ),

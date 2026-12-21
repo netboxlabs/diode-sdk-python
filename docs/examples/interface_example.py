@@ -92,6 +92,8 @@ def interface_example_extended() -> Interface:
         mark_connected=True,
         channels=1,
         mac_address="00:11:22:33:44:55",
+        lag_mode="active-backup",
+        lag_hash_policy="encap2+3",
     )
 
 
@@ -150,6 +152,8 @@ def interface_example_explicit() -> Interface:
         mark_connected=True,
         channels=1,
         mac_address="00:11:22:33:44:55",
+        lag_mode="active-backup",
+        lag_hash_policy="encap2+3",
         module=Module(
             device=Device(
                 device_type=DeviceType(
