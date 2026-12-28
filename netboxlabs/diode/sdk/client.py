@@ -131,6 +131,22 @@ def _get_sentry_dsn(sentry_dsn: str | None = None) -> str | None:
     return sentry_dsn
 
 
+def _sentry_profiling_options(profiles_sample_rate: float) -> dict:
+    """
+    Get the sentry_sdk.init() profiling options for the installed sentry-sdk.
+
+    sentry-sdk 3 removed transaction profiling, and init() rejects its
+    profiles_sample_rate option as unknown. Its replacement is the continuous
+    profiler, whose "trace" lifecycle profiles while a traced span is active.
+    """
+    if int(sentry_sdk.VERSION.split(".")[0]) < 3:
+        return {"profiles_sample_rate": profiles_sample_rate}
+    return {
+        "profile_session_sample_rate": profiles_sample_rate,
+        "profile_lifecycle": "trace",
+    }
+
+
 def _get_required_config_value(env_var_name: str, value: str | None = None) -> str:
     """Get required config value either from provided value or environment variable."""
     if value is None:
@@ -579,7 +595,7 @@ class DiodeClient(DiodeClientInterface):
             dsn=dsn,
             release=self.version,
             traces_sample_rate=traces_sample_rate,
-            profiles_sample_rate=profiles_sample_rate,
+            **_sentry_profiling_options(profiles_sample_rate),
         )
         sentry_sdk.set_tag("target", self.target)
         sentry_sdk.set_tag("path", self.path if self.path else "/")

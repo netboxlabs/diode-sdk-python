@@ -1,7 +1,7 @@
 # Diode Python SDK - Entity Examples
 
 Source: NetBox v4.7.0
-Generated: 2026-09-02 20:52:39Z
+Generated: 2026-11-23 19:38:00Z
 
 ## Prerequisites
 
@@ -97,6 +97,7 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 
 ### Extras
 
+- [ConfigContext](examples/config_context.py)
 - [CustomField](examples/custom_field.py)
 - [CustomFieldChoiceSet](examples/custom_field_choice_set.py)
 - [CustomLink](examples/custom_link.py)
